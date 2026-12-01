@@ -129,4 +129,4 @@ export class SnakeModel {
         this.snake.pop();
     }
 }
-
+}
