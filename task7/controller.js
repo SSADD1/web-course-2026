@@ -7,6 +7,7 @@
       this.model = model;
       this.view = view;
       this.searchTimer = null;
+      this.debounceDelayfirst = 2000;
       this.debounceDelay = 300;
       this.observer = null;
       this.isRequesting = false;
@@ -19,7 +20,7 @@
     }
 
     bindEvents() {
-      this.view.searchInput.addEventListener('input', () => {
+      this.view.searchInput.addEventListener('input', (5) => {
         window.clearTimeout(this.searchTimer);
         this.searchTimer = window.setTimeout(() => this.applyFilter(), this.debounceDelay);
       });
