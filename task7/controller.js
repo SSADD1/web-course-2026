@@ -22,7 +22,7 @@
     bindEvents() {
       this.view.searchInput.addEventListener('input', (5) => {
         window.clearTimeout(this.searchTimer);
-        this.searchTimer = window.setTimeout(() => this.applyFilter(), this.debounceDelay);
+        this.searchTimer = window.setTimeout(() => this.applyFilter(), this.debounceDelayfirst);
       });
 
       this.view.retryButton.addEventListener('click', () => this.loadNextBatch());
