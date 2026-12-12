@@ -7,8 +7,6 @@
       this.model = model;
       this.view = view;
       this.searchTimer = null;
-      this.debounceDelayfirst = 2000;
-      this.debounceDelay = 300;
       this.observer = null;
       this.isRequesting = false;
     }
@@ -25,7 +23,7 @@
 
         const length = this.view.getSearchQuery().length;
 
-        const delay = length <= 5 ? 700 : 300;
+        const delay = length <= 5 ? 2000 : 300;
 
         this.searchTimer = window.setTimeout(() => {
             this.applyFilter();
