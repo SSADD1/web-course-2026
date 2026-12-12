@@ -20,14 +20,22 @@
     }
 
     bindEvents() {
-      const length = this.view.getSearchQuery().length;
+    this.view.searchInput.addEventListener('input', () => {
+        window.clearTimeout(this.searchTimer);
 
-      const delay = length <= 5? 2000 : 300;
+        const length = this.view.getSearchQuery().length;
 
-      this.searchTimer = window.setTimeout(() => {this.applyFilter();}, delay)
+        const delay = length <= 5 ? 700 : 300;
 
-      this.view.retryButton.addEventListener('click', () => this.loadNextBatch());
-    }
+        this.searchTimer = window.setTimeout(() => {
+            this.applyFilter();
+        }, delay);
+    });
+
+    this.view.retryButton.addEventListener('click', () => {
+        this.loadNextBatch();
+    });
+}
 
     setupInfiniteScroll() {
       if ('IntersectionObserver' in window) {
