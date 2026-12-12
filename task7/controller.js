@@ -20,9 +20,9 @@
     }
 
     bindEvents() {
-      this.view.searchInput.addEventListener('input', (5) => {
+      this.view.searchInput.addEventListener('input', () => {
         window.clearTimeout(this.searchTimer);
-        this.searchTimer = window.setTimeout(() => this.applyFilter(), this.debounceDelayfirst);
+        this.searchTimer = window.setTimeout(() => this.applyFilter(), if ('input' < 5 ) {this.debounceDelayfirst = 2000} else{this.debounceDelay});
       });
 
       this.view.retryButton.addEventListener('click', () => this.loadNextBatch());
